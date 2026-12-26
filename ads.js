@@ -1,6 +1,7 @@
 /* Pinservs ads. One script for every brand website:
      <script async src="https://pinservs.com/ads.js" data-site="baycast"></script>
-   It shows ads just above the page's footer. Several ads take turns as a slideshow. To choose the spot yourself, put
+   It shows ads under the header, inside the page (articles, recipes, products, long pages) and
+   above the footer. Several ads take turns as a slideshow. To choose the spots yourself, put
      <div data-pinservs-ad></div>
    anywhere on the page. Ads are managed at https://ads.pinservs.com/admin
    No cookies, no tracking: it only counts that an ad was seen or clicked. */
@@ -8,23 +9,61 @@
   var me = document.currentScript;
   if (!me || !me.dataset.site || window.__pinservsAds) return;
   window.__pinservsAds = 1;
-  var SECONDS = 8, MOST = 8; // time for each ad, and how many different ads one page can show
+  var SECONDS = 8, MOST = 8; // time for each ad, and how many different ads one spot can show
   var site = me.dataset.site, API = me.dataset.api || "https://ads.pinservs.com";
   // Never on sign-in, account, checkout or dashboard pages
   if (/^\/(account|admin|members?|checkout|cart|login|success)(\/|\.|$)/i.test(location.pathname)) return;
 
+  // Where ads go on this page: [{ at: element, kind: "top" | "in" | "end" }]
   function spots() {
-    var own = document.querySelectorAll("[data-pinservs-ad]");
-    if (own.length) return [].slice.call(own);
-    var foot = document.querySelectorAll(me.dataset.before || "body > footer, footer");
+    var own = document.querySelectorAll("[data-pinservs-ad]"), out = [];
+    if (own.length) return [].map.call(own, function (n) { return { at: n, kind: "end" }; });
+    function put(next, parent, kind) {
+      var d = document.createElement("div");
+      parent.insertBefore(d, next); out.push({ at: d, kind: kind });
+    }
+    var foot = document.querySelectorAll(me.dataset.before || "body > footer, footer"), head = document.querySelector("body > header, header");
     foot = foot[foot.length - 1];
-    if (!foot) return [];
-    var d = document.createElement("div");
-    foot.parentNode.insertBefore(d, foot);
-    return [d];
+    // Look for the middle first, before the page changes
+    var mid = middle();
+    if (head) put(head.nextSibling, head.parentNode, "top");
+    if (mid) put(mid[0], mid[1], "in");
+    if (foot) put(foot, foot.parentNode, "end");
+    return out;
+  }
+  function middle() {
+    if (/(privacy|terms|disclaimer|contact|about|shipping|returns|legal|policy)/i.test(location.pathname) || document.querySelector("body > header ~ [role=tablist], header [role=tablist]")) return null;
+    // Under a product or a recipe
+    var item = document.querySelector(".pdp, .store-product, .rc-body");
+    if (item) return [item.nextSibling, item.parentNode];
+    // Inside an article: find its text, then the heading closest to the middle
+    var root = document.querySelector("main") || document.body, best = null, most = 4;
+    [].forEach.call(document.querySelectorAll("main, main article, main section, main div, body > article, body > section"), function (n) {
+      if (!n.offsetParent && n !== root) return;
+      var c = [].filter.call(n.children, function (k) { return k.tagName === "P"; }).length;
+      if (c > most) { most = c; best = n; }
+    });
+    if (best) {
+      var kids = [].slice.call(best.children), r = best.getBoundingClientRect(), half = r.top + r.height / 2, pick = null, gap = 1e9;
+      ["H2", "P"].forEach(function (tag) {
+        if (pick) return;
+        kids.forEach(function (k, i) {
+          var t = k.getBoundingClientRect(), far = Math.abs(t.top - half);
+          if (i < 3 || k.tagName !== tag || far > r.height * (tag === "H2" ? .3 : 1) || far >= gap || /^H\d$/.test(kids[i - 1].tagName)) return;
+          gap = far; pick = k;
+        });
+      });
+      if (pick) return [pick, best];
+    }
+    // Long pages: between two sections
+    var home = document.querySelector("main") || document.body;
+    var only = home.querySelectorAll(":scope > div");
+    if (home.children.length === 1 && only.length === 1) home = only[0];
+    var parts = [].filter.call(home.children, function (k) { return k.tagName === "SECTION" && k.offsetHeight > 40; });
+    return parts.length > 3 ? [parts[Math.ceil(parts.length / 2)], home] : null;
   }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
-  var CSS = ":host{display:block;clear:both}*{box-sizing:border-box}"
+  var CSS = ":host{display:block;clear:both;width:100%;grid-column:1/-1;flex:none}*{box-sizing:border-box}"
     + ".w{max-width:970px;margin:28px auto;padding:0 16px;font:16px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#142030;text-align:left}"
     + ".s{display:grid}.s>a{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.s>a.on{opacity:1;visibility:visible}.pic{align-self:center}"
     + "a{display:block;position:relative;color:inherit;text-decoration:none;background:#fff;border:1px solid #cfd6df;border-radius:12px;overflow:hidden}"
@@ -36,6 +75,7 @@
     + ".c{display:flex;width:max-content;margin:6px auto 0;background:#142030;border-radius:99px;padding:0 6px}button{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}button:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:99px}"
     + ".d::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;opacity:.45}.d[aria-current]::before{opacity:1;width:16px;border-radius:9px}.p::before{content:'';width:8px;height:10px;border:solid #fff;border-width:0 3px}.p.off::before{border-width:5px 0 5px 9px;border-color:transparent transparent transparent #fff;width:0;height:0}"
     + "@media(min-width:700px){.big .t{padding:34px 48px 30px}.big b{font-size:36px}.big p{font-size:21px;margin-top:8px}.big .b{font-size:19px;padding:15px 28px}}"
+    + ".in{padding:0}.edge{padding:0 16px}.top{margin:12px auto}.top img{max-height:120px}.top .t{padding:22px 18px 14px}.top b{font-size:18px}.top .b{padding:9px 16px;font-size:15px}"
     + "@media(prefers-reduced-motion:reduce){.s>a{transition:none}}small{position:absolute;top:0;left:0;background:#142030;color:#fff;font-size:12px;line-height:1;padding:5px 9px;border-radius:0 0 8px 0}"
     + "@media(max-width:520px){small{font-size:10px;padding:3px 6px;border-radius:0 0 6px 0}}";
 
@@ -58,11 +98,14 @@
     return a;
   }
 
+  var seen = {}; // an ad counts once per page, even when it shows in several spots
   // Shows one ad, or a slideshow when there are several
-  function draw(spot, ads, house) {
+  function draw(spot, ads, house, kind) {
     var root = spot.attachShadow ? spot.attachShadow({ mode: "open" }) : spot;
     var st = el("style"); st.textContent = CSS; root.appendChild(st);
-    var w = el("div", "w"), box = el("div", "s"), at = 0, seen = {}, onScreen = false, held = false, stopped = false, next, view, dots = [];
+    var w = el("div", "w"), box = el("div", "s"), at = 0, onScreen = false, held = false, stopped = false, next, view, dots = [];
+    // In the page an ad lines up with the text, but never touches the edge of the screen
+    w.className = "w " + kind + (kind === "in" && spot.getBoundingClientRect().left < 8 ? " edge" : "");
     w.setAttribute("role", "complementary"); w.setAttribute("aria-label", "Advertisement");
     var list = ads.map(function (ad) { return { id: ad.id, a: slide(ad) }; });
     list.forEach(function (s) {
@@ -77,7 +120,7 @@
       };
     });
     // Next to picture ads, text ads fill the same space, so their words are larger
-    if (ads.length > 1 && ads.some(function (ad) { return ad.image; })) box.className = "s big";
+    if (kind !== "top" && ads.length > 1 && ads.some(function (ad) { return ad.image; })) box.className = "s big";
     w.appendChild(box); root.appendChild(w);
 
     var bar = null, pause = null;
@@ -106,12 +149,19 @@
       dots.forEach(function (d, i) { d.setAttribute("aria-label", "Show ad " + (i + 1) + " of " + dots.length); if (i === at) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
       time();
     }
+    // True while something else, such as an age question, is on top of the ad
+    function covered() {
+      var r = box.getBoundingClientRect(), y = Math.min(Math.max(r.top + r.height / 2, 1), innerHeight - 1), n = document.elementFromPoint(r.left + r.width / 2, y);
+      return !!n && n !== spot && !spot.contains(n) && !n.contains(spot);
+    }
     // One timer counts a view after a second on screen, the other moves to the next ad
     function time() {
       clearTimeout(next); clearTimeout(view);
       if (!onScreen || document.hidden || !list.length) return;
       var id = list[at].id;
-      if (!house && !seen[id]) view = setTimeout(function () {
+      if (!house && !seen[id]) view = setTimeout(function count() {
+        if (covered()) { view = setTimeout(count, 1000); return; }
+        if (seen[id]) return;
         seen[id] = 1;
         try { navigator.sendBeacon(API + "/view", id + "|" + site); } catch (x) {}
       }, 1000);
@@ -134,9 +184,11 @@
       // Mix the order for every page, so each ad comes first equally often
       for (var i = ads.length - 1; i > 0; i--) { var r = Math.floor(Math.random() * (i + 1)), x = ads[i]; ads[i] = ads[r]; ads[r] = x; }
       var places = spots();
+      // Every spot shows all the ads, each starting with a different one
       places.forEach(function (s, n) {
-        var mine = ads.filter(function (_, i) { return i % places.length === n; }).slice(0, MOST);
-        if (mine.length) draw(s, mine, house);
+        if (house && s.kind !== "end") { s.at.remove(); return; }
+        var k = n % ads.length;
+        draw(s.at, ads.slice(k).concat(ads.slice(0, k)).slice(0, MOST), house, s.kind);
       });
     }).catch(function () {});
   }
