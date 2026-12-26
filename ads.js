@@ -31,7 +31,8 @@
     + "b{display:block;font-size:20px;line-height:1.2;overflow-wrap:anywhere}p{margin:4px 0 0;color:#4d5870}"
     + ".b{background:#142030;color:#fff;font-weight:600;border-radius:99px;padding:11px 20px}a:hover .b{background:#2743e6}"
     + "img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain}"
-    + "small{position:absolute;top:0;left:0;background:#142030;color:#fff;font-size:12px;line-height:1;padding:5px 9px;border-radius:0 0 8px 0}";
+    + "small{position:absolute;top:0;left:0;background:#142030;color:#fff;font-size:12px;line-height:1;padding:5px 9px;border-radius:0 0 8px 0}"
+    + "@media(max-width:520px){small{font-size:10px;padding:3px 6px;border-radius:0 0 6px 0}}";
 
   function draw(spot, ad, house) {
     var root = spot.attachShadow ? spot.attachShadow({ mode: "open" }) : spot;
@@ -44,8 +45,13 @@
       a.appendChild(i);
     } else {
       var t = el("div", "t"), x = el("div");
-      x.appendChild(el("b", "", ad.headline)); if (ad.body) x.appendChild(el("p", "", ad.body));
-      t.appendChild(x); if (ad.button) t.appendChild(el("span", "b", ad.button)); a.appendChild(t);
+      var c = (ad.colors || []).filter(function (v) { return /^#[0-9a-f]{6}$/i.test(v); });
+      x.appendChild(el("b", "", ad.headline));
+      if (ad.body) { var p = el("p", "", ad.body); if (c.length === 5) p.style.color = c[2]; x.appendChild(p); }
+      t.appendChild(x);
+      if (ad.button) { var bt = el("span", "b", ad.button); if (c.length === 5) { bt.style.background = c[3]; bt.style.color = c[4]; } t.appendChild(bt); }
+      if (c.length === 5) { a.style.background = c[0]; a.style.color = c[1]; if (c[0] !== "#ffffff") a.style.borderColor = c[0]; }
+      a.appendChild(t);
     }
     a.appendChild(el("small", "", "Ad")); w.appendChild(a); root.appendChild(w);
     if (!house) seen(spot, ad.id);
