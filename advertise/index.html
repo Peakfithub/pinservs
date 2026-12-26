@@ -47,6 +47,15 @@ aside{display:grid;gap:32px}aside h2{font-size:1.3rem;margin-bottom:12px}aside u
 .sample{position:relative;background:#fff;color:#142030;border:1px solid #cfd6df;border-radius:12px;overflow:hidden}.sample small{position:absolute;top:0;left:0;background:#142030;color:#fff;font-size:12px;line-height:1;padding:5px 9px;border-radius:0 0 8px 0}
 .sample img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain}.sample div{padding:30px 18px 18px;overflow-wrap:anywhere}.sample b{display:block;font-size:20px;line-height:1.2}.sample p{color:#4d5870;margin:4px 0 12px}.sample i{font-style:normal;display:inline-block;background:#142030;color:#fff;font-weight:600;border-radius:99px;padding:9px 18px}
 .done{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px;display:grid;gap:14px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 56px;align-items:center;background:#11172E;color:#F1F3FA;border-radius:24px;padding:40px;margin-bottom:56px}
+.demo h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}.demo p{color:#C3CAE2;margin-top:14px}.demo ul{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}.demo li b{display:block;color:#fff}.demo li{color:#C3CAE2}
+.demo :focus-visible{outline-color:#fff}.play{font:600 1rem var(--f-body);color:#fff;background:none;border:1.5px solid #6d779d;border-radius:99px;min-height:46px;padding:0 20px;margin-top:24px;cursor:pointer}.play:hover{background:#232c50}
+.win{background:#fff;color:#142030;border-radius:14px;overflow:hidden}.win .url{background:#e3e7f2;padding:9px 14px;font-size:.88rem;color:#4d5870}.win .pg{padding:0 18px 18px;display:grid;gap:14px}
+.sk{display:grid;gap:8px}.sk i{display:block;height:9px;border-radius:5px;background:#e3e7f2}.sk .h{height:18px;width:62%;background:#c9d0e2}.sk .s{width:78%}.nv{display:flex;gap:10px;justify-content:flex-end;padding-block:12px;border-bottom:1px solid #e3e7f2;margin-inline:-18px;padding-inline:18px}.nv i{width:44px;height:9px;border-radius:5px;background:#c9d0e2}.nv i:first-child{width:90px;margin-right:auto;background:#142030}
+.spot{display:grid}.spot .sample{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;container-type:inline-size;min-height:74px;display:grid}.spot .sample.on{opacity:1;visibility:visible}.spot .sample>div{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:22px 14px 12px}.spot span{flex:1 1 150px;font-size:.88rem;line-height:1.35}.spot .sample b{font-size:1.02rem}.spot .sample i{padding:6px 14px;font-size:.88rem}.spot .sample:has(img){min-height:0;align-self:center}.spot .sample img{max-height:150px}.spot .sample small{font-size:10px;padding:4px 7px}.spot .mine{border:2px solid #E5462F}
+.now{font-size:.95rem;margin:0!important;padding-top:12px}
+.where{padding-bottom:80px}.where h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}.where>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px;margin-top:24px}.where figure{margin:0}.where img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}.where figcaption{color:var(--muted);margin-top:12px}.where figcaption b{display:block;color:var(--ink);font-size:1.1rem}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr);padding:28px 18px;border-radius:18px}}@media(prefers-reduced-motion:reduce){.spot .sample{transition:none}}
 footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);font-size:.92rem}
 @media(min-width:861px){aside{position:sticky;top:24px}}@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -64,6 +73,10 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 <header><div class="wrap"><a class="logo" href="../" aria-label="Pinservs home"><svg class="pd-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="11" height="52" rx="2.5" fill="var(--ink)"/><circle cx="33" cy="23" r="16" fill="var(--pin)"/><circle cx="33" cy="23" r="6" fill="var(--bg)"/><rect x="44" y="46" width="10" height="10" rx="2.5" fill="var(--accent)"/></svg>Pinservs</a><a class="back" href="../#brands">Our brands</a></div></header>
 <main class="wrap">
 <div class="intro"><h1>Advertise on our websites</h1><p>Choose the sites your customers visit and send us your ad. We'll review it and reply with a price. You pay nothing until you agree to it.</p></div>
+<section class="demo" aria-labelledby="demo-h"><div><h2 id="demo-h">See how ads take turns</h2><p>Each page has up to three ad spots. When several ads are running, they rotate in every spot. The one with the red border is yours: it changes as you fill in the form below.</p>
+<ul><li><b>8 seconds each</b>Then the next ad fades in. This demo runs faster.</li><li><b>A fair order</b>We mix the order on every page, so each ad comes first equally often.</li><li><b>Honest view counts</b>A view counts once per page, after your ad is on screen for a second.</li></ul>
+<button class="play" type="button" id="play">Pause</button></div>
+<div><div class="win"><div class="url">Any of our websites</div><div class="pg"><div class="nv" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="spot"></div><div class="sk" aria-hidden="true"><i class="h"></i><i></i><i class="s"></i></div><div class="spot"></div><div class="sk" aria-hidden="true"><i></i><i class="s"></i></div><div class="spot"></div></div></div><p class="now">All ads here except yours are made-up samples.</p></div></section>
 <div class="cols">
 <form id="f" novalidate>
 <fieldset><legend>Where should your ad run?</legend>
@@ -93,7 +106,8 @@ footer{border-top:1px solid var(--line);padding-block:28px;color:var(--muted);fo
 <aside><section><h2>How your ad will look</h2><div class="sample" id="sample"><small>Ad</small><div><b id="p-h">Your headline</b><p id="p-b">A short line about what you offer.</p><i id="p-c">Learn more</i></div></div></section>
 <section><h2>Advertising rules</h2><ul><li>We review every ad before it runs, and we can turn down any ad.</li><li>Every ad is labeled “Ad”.</li><li>Ads must be truthful and open the business they describe.</li><li>No illegal products, weapons, tobacco or vaping, gambling, or get-rich-quick offers.</li><li>Rockport Family Fun takes family-friendly ads only.</li></ul></section>
 <section><h2>Questions?</h2><p>Email <a href="mailto:support@pinservs.com">support@pinservs.com</a>.</p></section></aside>
-</div></main>
+</div>
+<section class="where"><h2>Where your ad shows</h2><div><figure><img src="header.jpg" width="960" height="600" loading="lazy" alt="A yellow text ad under the menu on Rockport Family Fun"><figcaption><b>Under the header</b>One of the first things visitors see.</figcaption></figure><figure><img src="page.jpg" width="960" height="600" loading="lazy" alt="A picture ad in the middle of a fishing article on Baycast"><figcaption><b>Inside the page</b>In the middle of articles, and under recipes and products.</figcaption></figure><figure><img src="footer.jpg" width="960" height="600" loading="lazy" alt="A green text ad above the footer on Dropline"><figcaption><b>Above the footer</b>For people who read to the end.</figcaption></figure></div></section></main>
 <footer><div class="wrap">© 2026 Pinservs LLC</div></footer>
 <script>
 (function(){
@@ -106,8 +120,24 @@ function sync(){
   if(adult.checked)$("site-velvetdrop").checked=true;
   var s=$("sample"),im=s.querySelector("img");if(im)im.remove();s.querySelector("div").hidden=false;
   if(pic&&$("image").files[0]){if(url)URL.revokeObjectURL(url);url=URL.createObjectURL($("image").files[0]);im=document.createElement("img");im.alt="Your picture";im.src=url;s.prepend(im);s.querySelector("div").hidden=true}
-  $("p-h").textContent=$("headline").value||"Your headline";$("p-b").textContent=$("body").value||"A short line about what you offer.";$("p-c").textContent=$("button").value||"Learn more";
+  $("p-h").textContent=$("headline").value||"Your headline";$("p-b").textContent=$("body").value||"A short line about what you offer.";$("p-c").textContent=$("button").value||"Learn more";mine();
 }
+/* The rotation demo: sample ads plus the ad being typed into the form */
+var ADS=[null,{img:"sample-ad.svg",alt:"Sample Bay Charters"},{c:["#ffc72c","#121212","#121212","#ffffff"],h:"Fresh coffee, five minutes away",b:"Show this ad for a free cookie.",t:"Get directions"},{c:["#0f6b47","#ffffff","#ffffff","#11172e"],h:"Stay steps from the bay",b:"Cottages for the weekend.",t:"Check dates"}],at=0,on=!matchMedia("(prefers-reduced-motion: reduce)").matches,spots=[].slice.call(document.querySelectorAll(".spot"));
+function card(a,c){
+  c.textContent="";
+  if(a.img){var i=document.createElement("img");i.src=a.img;i.alt=a.alt;c.append(i)}
+  else{var d=document.createElement("div"),x=document.createElement("span"),b=document.createElement("b"),t=document.createElement("i");b.textContent=a.h;x.append(b,a.b);t.textContent=a.t;d.append(x,t);if(a.c){c.style.background=a.c[0];c.style.color=a.c[1];t.style.background=a.c[2];t.style.color=a.c[3]}c.append(d)}
+  var l=document.createElement("small");l.textContent=a.mine?"Ad · yours":"Ad";c.append(l);return c;
+}
+function mine(){
+  if(!spots[0].children.length)spots.forEach(function(s){ADS.forEach(function(a){var c=document.createElement("div");c.className="sample"+(a?"":" mine");s.append(a?card(a,c):c)})});
+  var pic=$("k-image").checked&&$("image").files[0]&&url,a=pic?{img:url,alt:"Your picture",mine:1}:{h:$("headline").value||"Your headline",b:$("body").value||"A short line about what you offer.",t:$("button").value||"Learn more",mine:1};
+  document.querySelectorAll(".spot .mine").forEach(function(c){card(a,c)});turn(0);
+}
+function turn(n){at=(at+n)%ADS.length;spots.forEach(function(s,i){[].forEach.call(s.children,function(c,k){c.classList.toggle("on",k===(at+i)%ADS.length)})})}
+function lab(){$("play").textContent=on?"Pause":"Play"}
+$("play").addEventListener("click",function(){on=!on;lab();if(on)turn(1)});lab();setInterval(function(){if(on&&!document.hidden)turn(1)},4000);
 f.addEventListener("input",sync);f.addEventListener("change",sync);sync();
 function err(m,id){$("err").textContent=m;$("err").hidden=!m;if(m&&id&&$(id))$(id).focus()}
 f.addEventListener("submit",function(e){
