@@ -34,7 +34,7 @@
   function middle() {
     if (/(privacy|terms|disclaimer|contact|about|shipping|returns|legal|policy)/i.test(location.pathname) || document.querySelector("body > header ~ [role=tablist], header [role=tablist]")) return null;
     // Under a product or a recipe
-    var item = document.querySelector(".pdp, .store-product, .rc-body");
+    var item = document.querySelector(".pdp, .store-product, .rc-body, .rc-read > section");
     if (item) return [item.nextSibling, item.parentNode];
     // Inside an article: find its text, then the heading closest to the middle
     var root = document.querySelector("main") || document.body, best = null, most = 4;
