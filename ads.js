@@ -65,7 +65,7 @@
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   var CSS = ":host{display:block;clear:both;width:100%;grid-column:1/-1;flex:none}*{box-sizing:border-box}"
     + ".w{max-width:970px;margin:28px auto;padding:0 16px;font:16px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#142030;text-align:left}"
-    + ".s{display:grid}.s>a{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.s>a.on{opacity:1;visibility:visible}.pic{align-self:center}"
+    + ".s{display:grid}.s>*{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}.s>.on{opacity:1;visibility:visible}.s>a{max-height:300px;align-self:center;height:100%}.s>.pic{height:auto}.code{align-self:center}.code iframe{display:block;width:100%;height:0;border:0}.code.off{height:0;overflow:hidden}"
     + "a{display:block;position:relative;color:inherit;text-decoration:none;background:#fff;border:1px solid #cfd6df;border-radius:12px;overflow:hidden}"
     + "a:focus-visible{outline:3px solid #2743e6;outline-offset:3px}"
     + ".t{height:100%;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:30px 22px 20px}.t div{flex:1 1 260px;min-width:0}"
@@ -76,10 +76,16 @@
     + ".d::before{content:'';width:8px;height:8px;border-radius:50%;background:#fff;opacity:.45}.d[aria-current]::before{opacity:1;width:16px;border-radius:9px}.p::before{content:'';width:8px;height:10px;border:solid #fff;border-width:0 3px}.p.off::before{border-width:5px 0 5px 9px;border-color:transparent transparent transparent #fff;width:0;height:0}"
     + "@media(min-width:700px){.big .t{padding:34px 48px 30px}.big b{font-size:36px}.big p{font-size:21px;margin-top:8px}.big .b{font-size:19px;padding:15px 28px}}"
     + ".in{padding:0}.edge{padding:0 16px}.top{margin:12px auto}.top img{max-height:120px}.top .t{padding:22px 18px 14px}.top b{font-size:18px}.top .b{padding:9px 16px;font-size:15px}"
-    + "@media(prefers-reduced-motion:reduce){.s>a{transition:none}}small{position:absolute;top:0;left:0;background:#142030;color:#fff;font-size:12px;line-height:1;padding:5px 9px;border-radius:0 0 8px 0}"
-    + "@media(max-width:520px){small{font-size:10px;padding:3px 6px;border-radius:0 0 6px 0}}";
+    + "@media(prefers-reduced-motion:reduce){.s>*{transition:none}}small{position:absolute;top:0;left:0;background:#142030;color:#fff;font-size:12px;line-height:1;padding:5px 9px;border-radius:0 0 8px 0}"
+    + "@media(max-width:520px){small{font-size:10px;padding:3px 6px;border-radius:0 0 6px 0}}.code small{position:static;display:table;border-radius:6px;margin:0 0 4px}";
 
   function slide(ad) {
+    if (ad.frame) { // script or HTML code runs in a sealed frame, away from this page
+      var f = el("div", "code off"), fr = el("iframe");
+      fr.title = "Advertisement"; fr.setAttribute("sandbox", "allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation");
+      f.appendChild(el("small", "", "Ad")); f.appendChild(fr);
+      return f;
+    }
     var a = el("a");
     a.href = ad.href; a.target = "_blank"; a.rel = "sponsored noopener";
     if (ad.image) {
@@ -107,44 +113,54 @@
     // In the page an ad lines up with the text, but never touches the edge of the screen
     w.className = "w " + kind + (kind === "in" && spot.getBoundingClientRect().left < 8 ? " edge" : "");
     w.setAttribute("role", "complementary"); w.setAttribute("aria-label", "Advertisement");
-    var list = ads.map(function (ad) { return { id: ad.id, a: slide(ad) }; });
-    list.forEach(function (s) {
-      box.appendChild(s.a);
-      var img = s.a.querySelector("img");
-      if (img) img.onerror = function () { // leave out a picture that won't load
-        var n = list.indexOf(s); if (n < 0) return;
-        list.splice(n, 1); s.a.remove(); if (dots[n]) { dots[n].remove(); dots.splice(n, 1); }
-        if (!list.length) { spot.remove(); return; }
-        show(at > n ? at - 1 : at % list.length);
-        if (list.length < 2 && bar) bar.remove();
-      };
-    });
+    var list = []; // the ads that are ready to show, in order
+    var bar = el("div", "c"), pause = el("button", "p"); pause.type = "button"; bar.appendChild(pause);
     // Next to picture ads, text ads fill the same space, so their words are larger
     if (kind !== "top" && ads.length > 1 && ads.some(function (ad) { return ad.image; })) box.className = "s big";
-    w.appendChild(box); root.appendChild(w);
+    w.appendChild(box); w.appendChild(bar); root.appendChild(w);
+    // People who ask their device for less motion choose the next ad themselves
+    stopped = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+    label();
+    pause.onclick = function () { stopped = !stopped; label(); time(); };
+    w.addEventListener("mouseenter", function () { held = true; time(); });
+    w.addEventListener("mouseleave", function () { held = false; time(); });
+    w.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches(":focus-visible")) { held = true; time(); } });
+    w.addEventListener("focusout", function () { held = false; time(); });
 
-    var bar = null, pause = null;
-    if (list.length > 1) {
-      bar = el("div", "c"); pause = el("button", "p"); pause.type = "button";
-      pause.onclick = function () { stopped = !stopped; label(); time(); };
-      bar.appendChild(pause);
-      list.forEach(function (s) {
-        var d = el("button", "d"); d.type = "button"; dots.push(d); bar.appendChild(d);
-        d.onclick = function () { show(list.indexOf(s)); };
-      });
-      w.appendChild(bar);
-      // People who ask their device for less motion choose the next ad themselves
-      stopped = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
-      label();
-      w.addEventListener("mouseenter", function () { held = true; time(); });
-      w.addEventListener("mouseleave", function () { held = false; time(); });
-      w.addEventListener("focusin", function (e) { if (e.target.matches && e.target.matches(":focus-visible")) { held = true; time(); } });
-      w.addEventListener("focusout", function () { held = false; time(); });
+    function add(s) {
+      var n = list.filter(function (o) { return o.i < s.i; }).length, d = el("button", "d"); d.type = "button";
+      d.onclick = function () { show(list.indexOf(s)); };
+      bar.insertBefore(d, dots[n] || null); dots.splice(n, 0, d); list.splice(n, 0, s);
+      show(list.length > 1 && n <= at ? at + 1 : at);
     }
+    function drop(s) {
+      var n = list.indexOf(s); s.a.remove(); s.gone = 1;
+      if (n < 0) return;
+      list.splice(n, 1); dots[n].remove(); dots.splice(n, 1);
+      show(at > n ? at - 1 : at < list.length ? at : 0);
+    }
+    var frames = [];
+    ads.forEach(function (ad, i) {
+      var s = { id: ad.id, i: i, a: slide(ad) }, img = s.a.querySelector("img"), fr = s.a.querySelector("iframe");
+      box.appendChild(s.a);
+      if (img) img.onerror = function () { drop(s); }; // leave out a picture that won't load
+      if (!fr) { add(s); return; }
+      // A code ad joins once it has something to show. It is left out where it is too tall.
+      frames.push([fr, ad.frame]);
+      window.addEventListener("message", function (e) {
+        var h = e.data && e.data.psad;
+        if (s.gone || typeof h !== "number" || e.source !== fr.contentWindow || h < 20) return;
+        if (h > (kind === "top" ? 280 : 420)) { drop(s); return; }
+        fr.style.height = h + "px";
+        if (list.indexOf(s) < 0) { s.a.className = "code"; add(s); }
+      });
+    });
+    show(0);
     function label() { pause.setAttribute("aria-label", stopped ? "Play ads" : "Pause ads"); pause.className = stopped ? "p off" : "p"; }
 
     function show(n) {
       at = n;
+      bar.style.display = list.length > 1 ? "" : "none"; w.style.margin = list.length ? "" : "0 auto";
       list.forEach(function (s, i) { s.a.classList.toggle("on", i === at); });
       dots.forEach(function (d, i) { d.setAttribute("aria-label", "Show ad " + (i + 1) + " of " + dots.length); if (i === at) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
       time();
@@ -167,8 +183,12 @@
       }, 1000);
       if (list.length > 1 && !held && !stopped) next = setTimeout(function () { show((at + 1) % list.length); }, SECONDS * 1000);
     }
-    show(0);
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (e) {
+    function load() { frames.forEach(function (f) { f[0].src = f[1]; }); frames = []; }
+    if (!("IntersectionObserver" in window)) { load(); return; }
+    // Code ads start loading shortly before they come into view
+    var near = new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting) { near.disconnect(); load(); } }, { rootMargin: "600px 0px" });
+    if (frames.length) near.observe(w);
+    new IntersectionObserver(function (e) {
       var v = e[e.length - 1].intersectionRatio >= 0.5; if (v !== onScreen) { onScreen = v; time(); }
     }, { threshold: [0, 0.5, 0.75] }).observe(box);
     document.addEventListener("visibilitychange", time);
