@@ -146,7 +146,7 @@ function sync(){
   $("p-h").textContent=$("headline").value||"Your headline";$("p-b").textContent=$("body").value||"A short line about what you offer.";$("p-c").textContent=$("button").value||"Learn more";mine();
 }
 /* The rotation demo: sample ads plus the ad being typed into the form */
-var ADS=[null,{img:"advertise/sample-ad.svg",alt:"Sample Bay Charters"},{c:["#ffc72c","#121212","#121212","#ffffff"],h:"Fresh coffee, five minutes away",b:"Show this ad for a free cookie.",t:"Get directions"},{c:["#0f6b47","#ffffff","#ffffff","#11172e"],h:"Stay steps from the bay",b:"Cottages for the weekend.",t:"Check dates"}],at=0,on=!matchMedia("(prefers-reduced-motion: reduce)").matches,spots=[].slice.call(document.querySelectorAll(".spot"));
+var ADS=[null,{img:"sample-ad.svg",alt:"Sample Bay Charters"},{c:["#ffc72c","#121212","#121212","#ffffff"],h:"Fresh coffee, five minutes away",b:"Show this ad for a free cookie.",t:"Get directions"},{c:["#0f6b47","#ffffff","#ffffff","#11172e"],h:"Stay steps from the bay",b:"Cottages for the weekend.",t:"Check dates"}],at=0,on=!matchMedia("(prefers-reduced-motion: reduce)").matches,spots=[].slice.call(document.querySelectorAll(".spot"));
 function card(a,c){
   c.textContent="";
   if(a.img){var i=document.createElement("img");i.src=a.img;i.alt=a.alt;c.append(i)}
