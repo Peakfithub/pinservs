@@ -198,7 +198,7 @@
       var ads = d.ads || [], house = false;
       if (!ads.length && d.house) {
         house = true;
-        ads = [{ headline: "Your business could be here", body: "Advertise on this website and other Pinservs brands.", button: "See how it works", href: "https://pinservs.com/?site=" + encodeURIComponent(site) }];
+        ads = [{ headline: "Your business could be here", body: "Advertise on this website and other Pinservs brands.", button: "See how it works", href: "https://pinservs.com/advertise/?site=" + encodeURIComponent(site) }];
       }
       if (!ads.length) return;
       // Mix the order for every page, so each ad comes first equally often
