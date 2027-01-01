@@ -38,6 +38,7 @@ footer{border-top:1px solid var(--line);padding-block:36px 44px;font-size:1rem;c
 .hero,.how,.price .w,.end{grid-template-columns:1fr;gap:36px}.hero{padding-block:32px 56px}.how,.end,.ways,.price{padding-block:60px}.shirts{padding-bottom:60px}.how>img{aspect-ratio:5/4;order:2}}
 @media(max-width:620px){.g6{grid-template-columns:1fr 1fr;gap:10px}.g2{grid-template-columns:1fr}.acts .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:28px}.gl>div{border-top:2px solid var(--ink);padding:18px 0 30px}.gl h3{margin:0 0 8px}.gl p{margin:0;color:var(--muted)}@media(max-width:900px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.gl{grid-template-columns:minmax(0,1fr)}.gl>div{padding:16px 0 22px}}
 </style>
 <!-- pinservs:google-analytics:start -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-N6DQ2YNXWP"></script>
@@ -51,7 +52,7 @@ footer{border-top:1px solid var(--line);padding-block:36px 44px;font-size:1rem;c
 </head>
 <body>
 <header><div class="w"><a class="logo" href="./" aria-label="Pinservs home"><svg class="pd-mark" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="11" height="52" rx="2.5" fill="var(--ink)"/><circle cx="33" cy="23" r="16" fill="var(--pin)"/><circle cx="33" cy="23" r="6" fill="var(--bg)"/><rect x="44" y="46" width="10" height="10" rx="2.5" fill="var(--accent)"/></svg>Pinservs</a><button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
-<nav id="nav" aria-label="Main"><a href="#how">How it works</a><a href="#price">Price</a><a href="https://sample.pinservs.com/">Sample store</a><a href="advertise/">Advertise with us</a><a href="https://portal.pinservs.com/">Customer sign in</a></nav></div></header>
+<nav id="nav" aria-label="Main"><a href="#get">What you get</a><a href="#how">How it works</a><a href="#price">Price</a><a href="https://sample.pinservs.com/">Sample store</a><a href="advertise/">Advertise with us</a><a href="https://portal.pinservs.com/">Customer sign in</a></nav></div></header>
 <main>
 <section class="w hero"><div><h1>Start your own shirt shop. We build it, you run it from home.</h1><p>An online store with your name and your designs on it. <b>$199 to build, then $19.99 a month</b> from the day it opens. Cancel anytime.</p><div class="acts"><a class="btn" href="https://stores.pinservs.com/#signup">I'm ready to sign up</a><a class="btn o" href="https://sample.pinservs.com/">See a sample store</a></div></div>
 <img src="https://stores.pinservs.com/img/home.jpg" width="1600" height="1067" alt="A woman at a desk by the window, working on her laptop" fetchpriority="high"></section>
@@ -59,14 +60,26 @@ footer{border-top:1px solid var(--line);padding-block:36px 44px;font-size:1rem;c
 <section class="ways"><div class="w"><h2>Two ways to print, both included</h2><p class="lead">Choose for each design. You can switch whenever you like.</p><div class="g2">
 <div><img src="https://stores.pinservs.com/img/print.jpg" width="1400" height="933" loading="lazy" alt="Gloved hands pulling ink across a printing screen"><h3>Print it yourself</h3><p>Orders come to you with the design, size and address. You print, pack and ship from home, and keep your own hours.</p></div>
 <div><img src="https://stores.pinservs.com/img/press.jpg" width="1200" height="800" loading="lazy" alt="A printer pressing a design onto a shirt"><h3>Let Printify print it</h3><p>Connect your Printify account. Their print shops make each order and mail it to your shopper, so you don't need any equipment.</p></div></div></div></section>
-<section class="w how" id="how"><div><h2>How it works</h2><ol>
+<section class="w get" id="get"><h2>Everything your store comes with</h2><p class="lead">It's all in the one plan. There's nothing extra to buy from us.</p><div class="gl">
+<div><h3>Printify orders that run themselves</h3><p>When a shopper pays, the order goes to Printify. They print it, pack it and mail it.</p></div>
+<div><h3>Order tracking</h3><p>Printify's tracking numbers come in on their own. If you ship it yourself, type the number in. Either way, your shopper gets an email with the link.</p></div>
+<div><h3>Customer accounts</h3><p>Shoppers sign in with a secure link we email them, so there's no password to forget. They see every order and its tracking.</p></div>
+<div><h3>A list of your customers</h3><p>See who bought, what they ordered and how much they've spent, all in one place.</p></div>
+<div><h3>Your own store chat</h3><p>Shoppers ask, you answer from your owner's page, and they get your answer by email too.</p></div>
+<div><h3>Emails with your name on them</h3><p>Order, shipping and refund emails go out in your colors, with a picture of the shirt. You can change the words.</p></div>
+<div><h3>A home page you can change</h3><p>Your photos, your story, your colors, and the questions people ask. Change them whenever you want.</p></div>
+<div><h3>Hosting, all done</h3><p>We keep your store online. Use your free address, or search for your own name right from your owner's page.</p></div>
+<div><h3>Help when you need it</h3><p>Picture guides show you where to press for each account. If you get stuck, message us from your page.</p></div></div></section>
+<section class="w how" id="how"><div><h2>Six steps to your own store</h2><ol>
 <li><h3>Sign up</h3><p>Tell us your store's name and colors in one form. Sending it is free.</p></li>
-<li><h3>We build it</h3><p>We make your store right after you sign and pay. This part is quick.</p></li>
-<li><h3>You fill it in</h3><p>Connect your accounts, upload your designs and set your prices. How soon you open depends on how fast you finish this part.</p></li>
-<li><h3>Open your doors</h3><p>Shoppers pay you directly. You answer them in your own store chat.</p></li></ol></div>
+<li><h3>Sign and pay</h3><p>Read the agreement, sign it and pay the $199. We make your store right after.</p></li>
+<li><h3>Add your designs</h3><p>Upload a picture, pick the shirt colors and set your price.</p></li>
+<li><h3>Connect your accounts</h3><p>Stripe for payments, Printify for printing and Brevo for emails. Pictures show you each step.</p></li>
+<li><h3>Place a practice order</h3><p>Try your whole store before anyone sees it. No money moves.</p></li>
+<li><h3>Open your doors</h3><p>Press one button. Shoppers pay you directly, into your own Stripe account.</p></li></ol></div>
 <img src="https://stores.pinservs.com/img/pack.jpg" width="1400" height="1120" loading="lazy" alt="A woman folding a shipping box next to a laptop"></section>
 <section class="price" id="price"><div class="w"><div><h2>One plan, one price</h2><p class="big">$199<small>once</small></p><p class="plus">then $19.99 a month from the day your store opens</p><p class="note">Cancel anytime. You pay for your own printing, shipping, card fees and web address.</p><a class="btn" href="https://stores.pinservs.com/#signup">I'm ready to sign up</a></div>
-<ul><li>Your own online store, built by us</li><li>Hosting. We run it all, so you don't buy or set up any</li><li>A free address at pinservs.com, or use your own</li><li>Checkout that pays into your own Stripe account</li><li>Order emails sent in your store's name</li><li>A chat for you and your shoppers</li><li>An owner's page for orders, designs and prices</li><li>Help from us when you need it</li></ul></div></section>
+<ul><li>Your own online store, built by us</li><li>Hosting. We run it all, so you don't buy or set up any</li><li>A free address at pinservs.com, or use your own</li><li>Checkout that pays into your own Stripe account</li><li>Order emails sent in your store's name</li><li>A chat for you and your shoppers</li><li>An owner's page for orders, tracking, customers, designs and prices</li><li>Sign-in for your shoppers, by secure email link</li><li>Help from us when you need it</li></ul></div></section>
 <section class="w end"><img src="https://stores.pinservs.com/img/tee-red-rose.jpg?2" width="900" height="900" loading="lazy" alt="White shirt with a red rose design on a hanger"><div><h2>Have a design in mind?</h2><p class="lead">You'd be running your own business, so what you sell and what you make is up to you. We can't promise sales. We can build you a good store and keep it running.</p><div class="acts"><a class="btn" href="https://stores.pinservs.com/#signup">I'm ready to sign up</a><a class="btn o" href="https://stores.pinservs.com/#how">Read the full details</a></div></div></section>
 </main>
 <footer><div class="w"><div class="l"><a href="https://stores.pinservs.com/">The plan</a><a href="https://sample.pinservs.com/">Sample store</a><a href="advertise/">Advertise with us</a><a href="advertise/#brands">Our brands</a><a href="https://portal.pinservs.com/">Customer sign in</a><a href="mailto:support@pinservs.com">support@pinservs.com</a></div><p>© 2027 Pinservs LLC</p><p>Photos from Unsplash by <a href="https://unsplash.com/photos/YzLMmxDTrvI" target="_blank" rel="noopener">Windows</a>, <a href="https://unsplash.com/photos/0y3DOYVP2bs" target="_blank" rel="noopener">ddography</a>, <a href="https://unsplash.com/photos/-OI61ziuAh0" target="_blank" rel="noopener">arcreates</a>, <a href="https://unsplash.com/photos/V5XaBkW6PO8" target="_blank" rel="noopener">mcoopercreative</a>, <a href="https://unsplash.com/photos/tWOz2_EK5EQ" target="_blank" rel="noopener">mohammadsalman</a>, <a href="https://unsplash.com/photos/acn5ERAeSb4" target="_blank" rel="noopener">uyk</a>.</p></div></footer>
