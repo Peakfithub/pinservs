@@ -170,7 +170,7 @@ window.PIN_ES={
 "What you pay other companies": "Lo que pagas a otras empresas",
 "Printing and shipping, card fees, your own web address, and a design subscription if you need one. We don't take a share of your sales, and we can't promise you'll make any.": "Impresión y envío, comisiones de tarjeta, tu propia dirección web y una suscripción de diseños si la necesitas. No nos quedamos con parte de tus ventas, y no podemos prometer que vas a vender.",
 "Read the questions people ask": "Leer las preguntas de la gente",
-"Fill in one form about your store. It's free to send. We email you the agreement to read and sign before you pay.": "Llena un formulario sobre tu tienda. Mandarlo es gratis. Te mandamos el acuerdo por correo para que lo leas y firmes antes de pagar.",
+"Fill in one form about your store. It's free to send. Then you read and sign the agreement on your own page before you pay.": "Llena un formulario sobre tu tienda. Mandarlo es gratis. Después lees y firmas el acuerdo en tu propia página antes de pagar.",
 "Get your store": "Recibe tu tienda",
 "We make it from your form right after you sign and pay. You can ask for changes twice before it opens.": "La creamos con tu formulario en cuanto firmas y pagas. Puedes pedir cambios dos veces antes de que abra.",
 "Fill it in": "Llénala",
@@ -383,7 +383,7 @@ window.PIN_ES={
 "Every month, from the day you open": "Cada mes, desde el día que abres",
 "14-day money-back guarantee on the $199, no questions asked": "Garantía de devolución de 14 días en los $199, sin preguntas",
 "Included": "Incluida",
-"Sending this form is free and doesn't sign you up for any charge. We'll email you the agreement. You pay only if you decide to sign it.": "Mandar este formulario es gratis y no te compromete a ningún cobro. Te mandaremos el acuerdo por correo en inglés y en español. Se firma el que está en inglés. Solo pagas si decides firmarlo.",
+"Sending this form is free and doesn't sign you up for any charge. The agreement will be on your own page. You pay only if you decide to sign it.": "Mandar este formulario es gratis y no te compromete a ningún cobro. El acuerdo va a estar en tu propia página, en inglés y en español. Se firma el que está en inglés. Solo pagas si decides firmarlo.",
 "Pinservs can email me about this store and send me offers. I can unsubscribe from offers anytime. I know sales aren't promised.": "Pinservs puede escribirme por correo sobre esta tienda y mandarme ofertas. Puedo dejar de recibir ofertas cuando quiera. Sé que no se prometen ventas.",
 "See": "Mira",
 "how we use your information": "cómo usamos tu información",
@@ -441,7 +441,7 @@ window.PIN_ES={
 "What we keep": "Qué guardamos",
 "The answers on your sign-up form, your logo, and the messages you send us. We also note your internet address for up to a day, scrambled, to stop spam sign-ups. For people who sign up, we keep records of sign-ins, agreements, payments, refunds, the emails we send and changes made to the store, with the internet address and type of device, for up to 4 years. We use your email to send you news and offers too, even after you leave, until you unsubscribe. We use the records to run your account and to answer payment disputes, and we may share them with Stripe and the bank in a dispute. Our hosting company keeps ordinary visit logs, as most websites do.": "Las respuestas de tu formulario, tu logo y los mensajes que nos mandas. También anotamos tu dirección de internet hasta por un día, cifrada, para frenar registros falsos. De las personas que se registran, guardamos registros de entradas, acuerdos, pagos, reembolsos, los correos que mandamos y los cambios hechos a la tienda, con la dirección de internet y el tipo de dispositivo, hasta por 4 años. También usamos tu correo para mandarte noticias y ofertas, incluso después de que te vayas, hasta que canceles la suscripción. Usamos los registros para manejar tu cuenta y responder a reclamos de pagos, y podemos compartirlos con Stripe y el banco en un reclamo. Nuestra empresa de hosting guarda registros normales de visitas, como la mayoría de los sitios.",
 "What we use it for": "Para qué la usamos",
-"To plan and build your store, send you the agreement, and answer you. We don't sell it, and we don't add you to a newsletter unless you ask.": "Para planear y crear tu tienda, mandarte el acuerdo y contestarte. No la vendemos, y no te agregamos a un boletín a menos que lo pidas.",
+"To plan and build your store, give you the agreement, answer you, and send you news and offers until you unsubscribe. We don't sell it.": "Para planear y crear tu tienda, darte el acuerdo, contestarte y mandarte noticias y ofertas hasta que canceles la suscripción. No la vendemos.",
 "Who can see it": "Quién puede verla",
 "Pinservs, and the hosting company that stores it for us. Your free address and the \"What shoppers see\" answers go on your store when it opens. If a member referred you, they can see your store's name and whether you paid.": "Pinservs y la empresa de hosting que la guarda por nosotros. Tu dirección gratis y las respuestas de \"Lo que ven tus clientes\" salen en tu tienda cuando abre. Si te recomendó un miembro, puede ver el nombre de tu tienda y si pagaste.",
 "Cookies": "Cookies",
@@ -455,7 +455,10 @@ window.PIN_ES={
 "Pinservs Stores home": "Inicio de Pinservs Tiendas",
 "yourshop.com": "tutienda.com",
 "Shirts for the long way home": "Camisetas para el camino largo a casa",
-"Store preview": "Vista previa de la tienda"
+"Store preview": "Vista previa de la tienda",
+"Start my store": "Empezar mi tienda",
+"$199 once, then $19.99 a month from the day you open.": "$199 una vez, y luego $19.99 al mes desde el día que abras.",
+"14-day money-back guarantee on the $199.": "Garantía de devolución de 14 días en los $199."
 },
 "p": [
 [
