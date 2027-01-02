@@ -34,7 +34,7 @@
     root.classList.add('i18n-wait');
     setTimeout(function () { root.classList.remove('i18n-wait'); }, 2500);
     var s = document.createElement('script');
-    s.src = '/i18n/es.js?v=4';
+    s.src = '/i18n/es.js?v=5';
     s.onload = function () { D = window.PIN_ES || {}; PATTERNS = (D.p || []).map(function (p) { return [new RegExp(p[0]), p[1]]; }); start(); };
     s.onerror = function () { root.classList.remove('i18n-wait'); };
     document.head.appendChild(s);

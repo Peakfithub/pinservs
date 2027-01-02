@@ -426,7 +426,7 @@ window.PIN_ES={
 "Check your email": "Revisa tu correo",
 "We got your sign-up for": "Recibimos tu registro de",
 ". Your free address,": ". Tu dirección gratis,",
-", is saved for you. It starts working after you pay, when we make your store.": ", está guardada para ti. Empieza a funcionar después de que pagues, cuando creamos tu tienda.",
+", is saved for you. Open it anytime to see what's left to do before your store is ready.": ", está guardada para ti. Ábrela cuando quieras para ver qué falta para que tu tienda esté lista.",
 "We sent a link to": "Mandamos un enlace a",
 ". It opens your own page, where you can follow along and message us. Look in spam if you don't see it in a few minutes.": ". Abre tu propia página, donde puedes ver cómo va todo y escribirnos. Busca en spam si no lo ves en unos minutos.",
 "Go to sign in": "Ir a entrar",
